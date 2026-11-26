@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace wt_lab5_5razor_vasileva.Models;
+namespace wt_lab8_8razor_postgresql_vasileva.Models;
 
 public class Student
 {
@@ -26,4 +26,5 @@ public class Student
     [Display(Name = "Email")]
     [EmailAddress(ErrorMessage = "Некорректный email")]
     public string Email { get; set; } = string.Empty;
+    public string Description { get; set; } = "";
 }

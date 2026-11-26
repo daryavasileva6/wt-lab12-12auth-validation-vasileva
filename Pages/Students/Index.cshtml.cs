@@ -1,15 +1,35 @@
+using Microsoft.AspNetCore.Mvc; 
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_vasileva.Data;
-using wt_lab5_5razor_vasileva.Models;
+using Microsoft.EntityFrameworkCore;
+using wt_lab8_8razor_postgresql_vasileva.Data;
+using wt_lab8_8razor_postgresql_vasileva.Models;
 
-namespace wt_lab5_5razor_vasileva.Pages.Students;
+namespace wt_lab8_8razor_postgresql_vasileva.Pages.Students;
 
 public class IndexModel : PageModel
 {
-    public List<Student> Students { get; set; } = new();
+    private readonly AppDbContext _context;
 
-    public void OnGet()
+    public IndexModel(AppDbContext context)
     {
-        Students = StudentStore.Students;
+        _context = context;
+    }
+
+    public IList<Student> Students { get; set; } = default!;
+
+    [BindProperty(SupportsGet = true)]
+    public string? Search { get; set; }
+
+    public async Task OnGetAsync()
+    {
+        var query = _context.Students.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(Search))
+        {
+            // Ищем по полю FullName (ФИО)
+            query = query.Where(p => p.FullName.Contains(Search));
+        }
+
+        Students = await query.ToListAsync();
     }
 }

@@ -1,40 +1,55 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_vasileva.Data;
-using wt_lab5_5razor_vasileva.Models;
+using Microsoft.EntityFrameworkCore;
+using wt_lab8_8razor_postgresql_vasileva.Data;
+using wt_lab8_8razor_postgresql_vasileva.Models;
 
-namespace wt_lab5_5razor_vasileva.Pages.Students;
+namespace wt_lab8_8razor_postgresql_vasileva.Pages.Students;
 
 public class EditModel : PageModel
 {
-    [BindProperty]
-    public Student Student { get; set; } = new();
+    private readonly AppDbContext _context;
 
-    public IActionResult OnGet(int id)
+    public EditModel(AppDbContext context)
     {
-        var existing = StudentStore.Students.FirstOrDefault(s => s.Id == id);
-        if (existing == null)
-            return NotFound();
+        _context = context;
+    }
 
-        Student = existing;
+    [BindProperty]
+    public Student Student { get; set; } = default!;
+
+    public async Task<IActionResult> OnGetAsync(int? id)
+    {
+        if (id == null) return NotFound();
+
+        var student = await _context.Students.FirstOrDefaultAsync(m => m.Id == id);
+        if (student == null) return NotFound();
+
+        Student = student;
         return Page();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
-        if (!ModelState.IsValid)
-            return Page();
+        if (!ModelState.IsValid) return Page();
 
-        var existing = StudentStore.Students.FirstOrDefault(s => s.Id == Student.Id);
-        if (existing == null)
-            return NotFound();
+        _context.Attach(Student).State = EntityState.Modified;
 
-        existing.FullName = Student.FullName;
-        existing.Group = Student.Group;
-        existing.AverageGrade = Student.AverageGrade;
-        existing.EnrollmentYear = Student.EnrollmentYear;
-        existing.Email = Student.Email;
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!StudentExists(Student.Id)) return NotFound();
+            else throw;
+        }
 
         return RedirectToPage("./Index");
+    }
+
+    private bool StudentExists(int id)
+    {
+        return _context.Students.Any(e => e.Id == id);
     }
 }

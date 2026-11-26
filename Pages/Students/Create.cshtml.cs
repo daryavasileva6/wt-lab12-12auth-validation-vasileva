@@ -1,33 +1,37 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_vasileva.Data;
-using wt_lab5_5razor_vasileva.Models;
+using wt_lab8_8razor_postgresql_vasileva.Data;
+using wt_lab8_8razor_postgresql_vasileva.Models;
 
-namespace wt_lab5_5razor_vasileva.Pages.Students;
+namespace wt_lab8_8razor_postgresql_vasileva.Pages.Students;
 
 public class CreateModel : PageModel
 {
-    [BindProperty]
-    public Student Student { get; set; } = new();
+    private readonly AppDbContext _context;
 
-    public void OnGet()
+    public CreateModel(AppDbContext context)
     {
-        // GET — просто показать форму
+        _context = context;
     }
 
-    public IActionResult OnPost()
+    [BindProperty]
+    public Student Student { get; set; } = default!;
+
+    public IActionResult OnGet()
+    {
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
         {
             return Page();
         }
 
-        // Автогенерация Id
-        Student.Id = StudentStore.Students.Any()
-            ? StudentStore.Students.Max(s => s.Id) + 1
-            : 1;
-
-        StudentStore.Students.Add(Student);
+        // Добавляем в БД
+        _context.Students.Add(Student);
+        await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
     }
