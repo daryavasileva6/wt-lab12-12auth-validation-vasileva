@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab8_8razor_postgresql_vasileva.Data;
-using wt_lab8_8razor_postgresql_vasileva.Models;
+using wt_lab12_12auth_validation_vasileva.Data;
+using wt_lab12_12auth_validation_vasileva.Models;
 
-namespace wt_lab8_8razor_postgresql_vasileva.Pages.Students;
+namespace wt_lab12_12auth_validation_vasileva.Pages.Students;
 
 public class CreateModel : PageModel
 {

@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using wt_lab8_8razor_postgresql_vasileva.Data;
+using wt_lab12_12auth_validation_vasileva.Data;
 
 #nullable disable
 
-namespace wt_lab8_8razor_postgresql_vasileva.Migrations
+namespace wt_lab12_12auth_validation_vasileva.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261126134535_AddStudentDescription")]
@@ -24,7 +24,7 @@ namespace wt_lab8_8razor_postgresql_vasileva.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("wt_lab8_8razor_postgresql_vasileva.Models.Student", b =>
+            modelBuilder.Entity("wt_lab12_12auth_validation_vasileva.Models.Student", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using wt_lab8_8razor_postgresql_vasileva.Data;
+using wt_lab12_12auth_validation_vasileva.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -9,6 +9,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+builder.Services.AddSession();
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
@@ -26,6 +27,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseSession();
 app.UseRouting();
 
 app.UseAuthorization();

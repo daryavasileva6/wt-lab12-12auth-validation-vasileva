@@ -2140,11 +2140,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab8-8razor-postgresql-vasileva\\wt-lab8-8razor-postgresql-vasileva.csproj",
-      "projectName": "wt-lab8-8razor-postgresql-vasileva",
-      "projectPath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab8-8razor-postgresql-vasileva\\wt-lab8-8razor-postgresql-vasileva.csproj",
+      "projectUniqueName": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab12-12auth-validation-vasileva\\wt-lab12-12auth-validation-vasileva.csproj",
+      "projectName": "wt-lab12-12auth-validation-vasileva",
+      "projectPath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab12-12auth-validation-vasileva\\wt-lab12-12auth-validation-vasileva.csproj",
       "packagesPath": "C:\\Users\\dasav\\.nuget\\packages\\",
-      "outputPath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab8-8razor-postgresql-vasileva\\obj\\",
+      "outputPath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab12-12auth-validation-vasileva\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

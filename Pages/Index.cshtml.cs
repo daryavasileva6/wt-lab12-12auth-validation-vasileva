@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using wt_lab8_8razor_postgresql_vasileva.Data;
-using wt_lab8_8razor_postgresql_vasileva.Models;
+using wt_lab12_12auth_validation_vasileva.Data;
+using wt_lab12_12auth_validation_vasileva.Models;
 
-namespace wt_lab8_8razor_postgresql_vasileva.Pages;
+namespace wt_lab12_12auth_validation_vasileva.Pages;
 
 public class IndexModel : PageModel
 {

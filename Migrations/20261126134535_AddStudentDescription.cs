@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace wt_lab8_8razor_postgresql_vasileva.Migrations
+namespace wt_lab12_12auth_validation_vasileva.Migrations
 {
     /// <inheritdoc />
     public partial class AddStudentDescription : Migration

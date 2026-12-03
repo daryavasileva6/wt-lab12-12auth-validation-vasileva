@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace wt_lab8_8razor_postgresql_vasileva.Models;
+namespace wt_lab12_12auth_validation_vasileva.Models;
 
 public class Student
 {

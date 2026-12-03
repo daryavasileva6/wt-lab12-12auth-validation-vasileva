@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "X2UygYFfDqU=",
+  "dgSpecHash": "iAczv2PjXzw=",
   "success": true,
-  "projectFilePath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab8-8razor-postgresql-vasileva\\wt-lab8-8razor-postgresql-vasileva.csproj",
+  "projectFilePath": "D:\\АКАДЕМИЯ\\4 КУРС\\Веб-технологии\\wt-lab12-12auth-validation-vasileva\\wt-lab12-12auth-validation-vasileva.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\dasav\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\dasav\\.nuget\\packages\\microsoft.build.framework\\18.0.2\\microsoft.build.framework.18.0.2.nupkg.sha512",
